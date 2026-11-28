@@ -154,5 +154,16 @@
 
   buildControls();
   window.addEventListener("hashchange", route);
+  // Escape goes back to the grid from a deal page; "/" focuses search.
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && location.hash.indexOf("#/deal/") === 0) {
+      location.hash = "#/";
+    }
+    if (ev.key === "/" && document.activeElement !== el("q") &&
+        location.hash.indexOf("#/deal/") !== 0) {
+      ev.preventDefault();
+      el("q").focus();
+    }
+  });
   route();
 })();
